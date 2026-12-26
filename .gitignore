@@ -1,0 +1,14 @@
+.DS_Store
+.vs/
+.idea/
+bin/
+obj/
+build/
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.db
+*.db-*
+*.tsv
+*.jsonl
