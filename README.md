@@ -67,3 +67,7 @@ dotnet run --project tests/Focus.csproj
 ```
 
 The [test](windows/tests/Program.cs) edits the focused text field, invokes the command bound to Ctrl+S, then opens a new window on the same temporary database. Exit code 0 means the field retained focus through Save and the new window loaded 9:00. The [manual checks](spec/save.md) also cover real key presses, a full restart and discarding an edit.
+
+## License
+
+[MIT License](LICENSE) © 2026 Son Thai.
