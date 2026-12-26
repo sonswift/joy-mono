@@ -2,7 +2,7 @@
 
 Joy is a one-line reminder app with three native implementations. I built it to answer a question you can test in a minute. **Why would pressing Tab before Save make a lost edit come back?**
 
-![The same Café reminder in the Windows WPF editor on the left and the Ubuntu GTK editor on the right](docs/joy.png)
+![The same Café reminder in three native editors, built with AppKit on macOS, WPF on Windows and GTK 4 on Ubuntu](docs/joy.png)
 
 Each project owns its UI, keyboard handling and SQLite code. They share a [Save contract](spec/save.md) and a [seed row](fixtures/note.sql). You can run a single project locally or give each coding agent its own desktop through [VMPal MCP](docs/agents.md).
 
@@ -20,9 +20,10 @@ The default branch contains the fix. [`joy-B`](https://github.com/sonswift/joy-m
 git clone https://github.com/sonswift/joy-mono.git
 cd joy-mono
 git worktree add --detach ../joy-before joy-B
+git worktree add --detach ../joy-after joy-F
 ```
 
-This gives you two folders with separate build files. Start in `joy-before` on Windows, then repeat in `joy-mono` and compare with another OS. For an exact comparison with both tags, create another worktree with `git worktree add --detach ../joy-after joy-F`.
+The two worktrees keep the build files separate and leave `joy-mono` on `main`. Start in `joy-before` on Windows, then repeat in `joy-after` and compare with another OS.
 
 1. Build the project in the matching OS. Follow the isolation instructions in its guide to set a fresh `JOY_DB_PATH` **before launching**. Both revisions otherwise use the same default database.
 2. Change **Café, 8:30** to **Café, 9:00**. Keep the cursor in the field and use the Save shortcut. Quit and reopen from the same shell using the same database.
@@ -43,6 +44,17 @@ In `joy-B`, the field displayed 9:00 but the Save command still received 8:30. T
 ```sh
 git diff joy-B joy-F -- windows/MainWindow.xaml
 ```
+
+I ran the Windows and Ubuntu builds in parallel, then tested the same revisions on macOS. Each cell shows the time Joy displayed after restarting with the same SQLite file.
+
+| Test | macOS | Windows | Ubuntu |
+| --- | --- | --- | --- |
+| B · Save in the editor | 9:00 (3/3) | **8:30 (3/3)** | 9:00 (3/3) |
+| B · Tab, then Save | 9:00 | 9:00 | 9:00 |
+| F · Save in the editor | 9:00 (3/3) | 9:00 (3/3) | 9:00 (3/3) |
+| F · Tab, then Save | 9:00 | 9:00 | 9:00 |
+| F · Click Save | 9:00 | 9:00 | 9:00 |
+| F · Close unsaved | 8:30 | 8:30 | 8:30 |
 
 </details>
 
